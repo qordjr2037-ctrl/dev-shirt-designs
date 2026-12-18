@@ -1,0 +1,69 @@
+{
+  "title": "Dependency Vulnerability Audit input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "packageJson": {
+      "title": "package.json",
+      "type": "string",
+      "description": "Contents of a package.json. Exact and caret/tilde versions are checked at their stated version.",
+      "editor": "textarea",
+      "prefill": "{\"dependencies\":{\"lodash\":\"4.17.15\",\"minimist\":\"1.2.0\"}}"
+    },
+    "packageLock": {
+      "title": "package-lock.json",
+      "type": "string",
+      "description": "Contents of package-lock.json (v1, v2 or v3). Checks every installed transitive dependency.",
+      "editor": "textarea"
+    },
+    "requirementsTxt": {
+      "title": "requirements.txt",
+      "type": "string",
+      "description": "Pinned Python requirements (name==version).",
+      "editor": "textarea"
+    },
+    "packages": {
+      "title": "Package list",
+      "type": "array",
+      "description": "Objects with name, version and ecosystem (npm, PyPI, Go, Maven, RubyGems, crates.io, NuGet, Packagist).",
+      "editor": "json"
+    },
+    "minSeverity": {
+      "title": "Minimum severity",
+      "type": "string",
+      "description": "Skip advisories below this level.",
+      "editor": "select",
+      "enum": [
+        "",
+        "LOW",
+        "MODERATE",
+        "HIGH",
+        "CRITICAL"
+      ],
+      "enumTitles": [
+        "All",
+        "Low",
+        "Moderate",
+        "High",
+        "Critical"
+      ],
+      "default": ""
+    },
+    "outputMode": {
+      "title": "Output",
+      "type": "string",
+      "description": "One row per advisory, or one row per vulnerable package with the version to upgrade to.",
+      "editor": "select",
+      "enum": [
+        "advisories",
+        "packages"
+      ],
+      "enumTitles": [
+        "One row per advisory",
+        "One row per vulnerable package"
+      ],
+      "default": "advisories"
+    }
+  },
+  "required": []
+}

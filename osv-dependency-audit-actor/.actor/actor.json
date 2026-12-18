@@ -1,0 +1,35 @@
+{
+  "actorSpecification": 1,
+  "name": "osv-dependency-audit",
+  "title": "Dependency Vulnerability Audit (OSV) – npm & PyPI",
+  "description": "Paste package.json, package-lock.json, requirements.txt or a package list and get every known vulnerability (GHSA, CVE, PYSEC) with severity and the exact version to upgrade to. Data from the open OSV.dev database.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "views": {
+        "overview": {
+          "title": "Advisories",
+          "transformation": {
+            "fields": [
+              "package",
+              "version",
+              "severity",
+              "vulnId",
+              "aliases",
+              "fixedIn",
+              "summary",
+              "url"
+            ]
+          },
+          "display": {
+            "component": "table"
+          }
+        }
+      }
+    }
+  }
+}
